@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101426">
+  <title>Сила слова и мысли</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Сила слова и мысли — главная">
+        <span class="brand-mark">С<span>С</span></span>
+        <span class="brand-name">СИЛА СЛОВА <i>И МЫСЛИ</i></span>
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">
+        <span id="themeIcon">☼</span><span id="themeText">Светлая тема</span>
+      </button>
+    </header>
+
+    <section class="hero" id="setupScreen">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> ИГРА СЛОВ И СТРАТЕГИИ</div>
+        <h1>Слова имеют<br><span>силу.</span> Докажи.</h1>
+        <p class="hero-subtitle">Подбирай слова, думай на ход вперёд и набирай больше букв, чем соперники. Каждая буква приближает тебя к победе.</p>
+        <div class="hero-tags"><span>01 / Думай</span><span>02 / Подбирай</span><span>03 / Побеждай</span></div>
+      </div>
+      <div class="setup-card">
+        <div class="card-heading">
+          <div><div class="mini-label">НОВАЯ ПАРТИЯ</div><h2>Настрой игру</h2></div>
+          <div class="sparkle">✳</div>
+        </div>
+        <div class="field-label">Выбери режим</div>
+        <div class="mode-grid" id="modeGrid">
+          <button class="mode-option active" data-mode="2" type="button"><b>02</b><span>Игрока</span></button>
+          <button class="mode-option" data-mode="3" type="button"><b>03</b><span>Игрока</span></button>
+          <button class="mode-option" data-mode="4" type="button"><b>04</b><span>Игрока</span></button>
+          <button class="mode-option ai-mode" data-mode="ai" type="button"><b>✦</b><span>Против ИИ</span></button>
+        </div>
+        <div class="field-label player-label">Имена игроков</div>
+        <div id="playerNames" class="player-inputs"></div>
+        <div class="field-label words-label">Сколько слов будет в раунде?</div>
+        <div class="round-control">
+          <button type="button" id="minusWords" aria-label="Уменьшить">−</button>
+          <div class="round-number"><strong id="wordsCount">12</strong><span>слов</span></div>
+          <button type="button" id="plusWords" aria-label="Увеличить">+</button>
+        </div>
+        <div class="range-hint"><span>Минимум 4</span><span>Максимум 40</span></div>
+        <button class="primary-btn" id="startGame" type="button">Начать игру <span>↗</span></button>
+        <p class="setup-note">Побеждает игрок с наибольшим количеством букв после последнего слова.</p>
+      </div>
+    </section>
+
+    <section class="game-screen hidden" id="gameScreen">
+      <div class="game-topline">
+        <button class="back-btn" id="backToSetup" type="button">← Настройки</button>
+        <div class="round-pill">РАУНД <span>01</span></div>
+        <div class="progress-label">СЛОВО <b id="currentWordNumber">1</b><span> / </span><b id="totalWords">12</b></div>
+      </div>
+      <div class="game-layout">
+        <div class="play-column">
+          <div class="turn-card">
+            <div class="turn-meta"><span class="live-dot"></span><span id="turnCaption">СЕЙЧАС ХОДИТ</span></div>
+            <div class="turn-name" id="turnName">Игрок 1</div>
+            <div class="turn-instruction" id="turnInstruction">Твоё слово должно начинаться на букву</div>
+            <div class="required-letter" id="requiredLetter">А</div>
+            <div class="letter-caption" id="letterCaption">ПЕРВАЯ БУКВА СЛОВА</div>
+          </div>
+          <form class="word-form" id="wordForm">
+            <label for="wordInput">ТВОЁ СЛОВО</label>
+            <div class="word-input-wrap">
+              <input id="wordInput" type="text" autocomplete="off" placeholder="Напиши слово..." maxlength="30">
+              <button type="submit" id="submitWord">Ввести <span>↗</span></button>
+            </div>
+            <div class="input-feedback" id="feedback" aria-live="polite">Введи существительное или другое знакомое слово из словаря.</div>
+          </form>
+          <div class="history-card">
+            <div class="section-head"><div><div class="mini-label">ИСТОРИЯ РАУНДА</div><h3>Цепочка слов</h3></div><span class="history-count" id="historyCount">0 слов</span></div>
+            <div class="word-chain" id="wordChain"><div class="empty-chain">Первое слово задаст начало цепочки.</div></div>
+          </div>
+        </div>
+        <aside class="score-column">
+          <div class="score-card">
+            <div class="mini-label">ТАБЛИЦА СЧЁТА</div>
+            <h3>Буквы решают</h3>
+            <div id="scoreList" class="score-list"></div>
+            <div class="score-foot"><span>Букв в игре</span><b id="lettersInGame">0</b></div>
+          </div>
+          <div class="tip-card"><div class="tip-icon">✦</div><div class="mini-label">МАЛЕНЬКАЯ ХИТРОСТЬ</div><p>Не трать длинные слова в начале. Оставь сильный ход на момент, когда выбор станет уже.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="result-screen hidden" id="resultScreen">
+      <div class="result-orbit">✦</div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> ПАРТИЯ ЗАВЕРШЕНА</div>
+      <h2 id="winnerTitle">Победа!</h2>
+      <p id="winnerSubtitle">Ты собрал больше всех букв.</p>
+      <div class="final-scores" id="finalScores"></div>
+      <button class="primary-btn replay-btn" id="playAgain" type="button">Сыграть ещё раз <span>↗</span></button>
+      <button class="text-btn" id="changeSettings" type="button">Изменить настройки</button>
+    </section>
+    <footer class="footer"><span>СИЛА СЛОВА И МЫСЛИ</span><span>ДУМАЙ. ИГРАЙ. ПОБЕЖДАЙ.</span></footer>
+  </main>
+  <script src="words.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
